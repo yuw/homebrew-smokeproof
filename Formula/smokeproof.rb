@@ -1,9 +1,9 @@
-class Bipdf < Formula
+class Smokeproof < Formula
   desc "PDF viewer and command-line tools, a fork of MuPDF"
-  homepage "https://github.com/yuw/bipdf"
+  homepage "https://github.com/yuw/smokeproof"
 
-  url "https://github.com/yuw/bipdf/archive/refs/tags/v0.2.7.tar.gz"
-  sha256 "cf1503f6732db18cec47e6bdb9a4b174d83465b05c31dd0c25836e2acacd42e0"
+  url "https://github.com/yuw/smokeproof/archive/refs/tags/v0.3.0.tar.gz"
+  sha256 "dc638087ad5c7f87b1f0b538feb7d722df5a0bbed994443732d47ce6781b5a6a"
 
   license "AGPL-3.0-or-later"
 
@@ -24,8 +24,8 @@ class Bipdf < Formula
 
   # GitHubのタグのtarballにはサブモジュールが入らない．システムのライブラリで
   # 代用できないもの（lcms2はMuPDF用の派生版，mujsとextractとcmark-gfmは
-  # 内部ヘッダーを使う）だけを，BiPDFのサブモジュールと同じコミットで取得する．
-  # BiPDFがサブモジュールを進めたら，ここのコミットとsha256も合わせて更新する
+  # 内部ヘッダーを使う）だけを，SmokeProofのサブモジュールと同じコミットで取得する．
+  # SmokeProofがサブモジュールを進めたら，ここのコミットとsha256も合わせて更新する
   resource "lcms2" do
     url "https://github.com/ArtifexSoftware/thirdparty-lcms2/archive/df469cee36b5ffe060ca4cb76d689bde1f1fc9f8.tar.gz"
     sha256 "3bc99dc23a804f0595e3966c938b3eda9fb6009d9c0ed6560cd8f41d2f81dc31"
@@ -51,7 +51,7 @@ class Bipdf < Formula
       (buildpath/"thirdparty"/name).install resource(name)
     end
 
-    # BiPDFはいまのところMuPDFと同じ名前のファイル（mutool，mupdf-gl，libmupdf，
+    # SmokeProofはいまのところMuPDFと同じ名前のファイル（mutool，mupdf-gl，libmupdf，
     # ヘッダー）をインストールする．Homebrewのmupdfと並べて入れられるよう，
     # 一式をlibexecに置き，コマンドだけを別名でbinに出す
     args = %W[
@@ -86,35 +86,35 @@ class Bipdf < Formula
     system "make", "install-libs", "install-apps", *args
     system "make", "man", *args
     (libexec/"share/man/man1").install Dir["build/man/*.1"]
-    # README.mdとREADME.ja.mdがBiPDFのREADME，README.MuPDFはMuPDFの元のREADME
-    # CHANGES.BiPDFはMuPDFからの改変点と日付の一覧（AGPL第5条a）
-    doc.install "README.md", "README.ja.md", "README.MuPDF", "CHANGES", "CHANGES.BiPDF", "COPYING"
+    # README.mdとREADME.ja.mdがSmokeProofのREADME，README.MuPDFはMuPDFの元のREADME
+    # CHANGES.SmokeProofはMuPDFからの改変点と日付の一覧（AGPL第5条a）
+    doc.install "README.md", "README.ja.md", "README.MuPDF", "CHANGES", "CHANGES.SmokeProof", "COPYING"
 
-    # bipdfはbipdf-glの別名
-    bin.install_symlink libexec/"bin/mutool" => "bitool"
-    bin.install_symlink libexec/"bin/mupdf-gl" => "bipdf-gl"
-    bin.install_symlink libexec/"bin/mupdf-gl" => "bipdf"
+    # smokeproofはsmokeproof-glの別名
+    bin.install_symlink libexec/"bin/mutool" => "sptool"
+    bin.install_symlink libexec/"bin/mupdf-gl" => "smokeproof-gl"
+    bin.install_symlink libexec/"bin/mupdf-gl" => "smokeproof"
 
     # manページもコマンドの別名に合わせた名前で出す
-    # （mutool-draw.1はbitool-draw.1，mupdf-gl.1はbipdf-gl.1とbipdf.1）
+    # （mutool-draw.1はsptool-draw.1，mupdf-gl.1はsmokeproof-gl.1とsmokeproof.1）
     (libexec/"share/man/man1").glob("*.1").each do |page|
       name = page.basename.to_s
       case name
       when /\Amutool/
-        man1.install_symlink page => name.sub(/\Amutool/, "bitool")
+        man1.install_symlink page => name.sub(/\Amutool/, "sptool")
       when "mupdf-gl.1"
-        man1.install_symlink page => "bipdf-gl.1"
-        man1.install_symlink page => "bipdf.1"
+        man1.install_symlink page => "smokeproof-gl.1"
+        man1.install_symlink page => "smokeproof.1"
       end
     end
   end
 
   def caveats
     <<~EOS
-      BiPDF is installed next to Homebrew's mupdf under its own command names:
-        bipdf-gl  — the viewer (MuPDF's mupdf-gl)
-        bipdf     — the same viewer under a shorter name
-        bitool    — the command-line tool (MuPDF's mutool)
+      SmokeProof is installed next to Homebrew's mupdf under its own command names:
+        smokeproof-gl  — the viewer (MuPDF's mupdf-gl)
+        smokeproof     — the same viewer under a shorter name
+        sptool    — the command-line tool (MuPDF's mutool)
 
       The library and headers are not linked into #{HOMEBREW_PREFIX}.
       They are in:
@@ -123,21 +123,21 @@ class Bipdf < Formula
   end
 
   test do
-    assert_match "Homebrew test", shell_output("#{bin}/bitool draw -F txt #{test_fixtures("test.pdf")}")
-    # -vはBiPDFのバージョンと，MuPDFからのフォークであることを表示する
-    assert_match "bitool version #{version} (a fork of mutool from MuPDF", shell_output("#{bin}/bitool -v 2>&1")
+    assert_match "Homebrew test", shell_output("#{bin}/sptool draw -F txt #{test_fixtures("test.pdf")}")
+    # -vはSmokeProofのバージョンと，MuPDFからのフォークであることを表示する
+    assert_match "sptool version #{version} (a fork of mutool from MuPDF", shell_output("#{bin}/sptool -v 2>&1")
     # ビューアーはテストのサンドボックスでは起動できないので，実行はしない
-    assert_path_exists bin/"bipdf-gl"
-    assert_equal (bin/"bipdf-gl").realpath, (bin/"bipdf").realpath
-    assert_path_exists man1/"bitool.1"
+    assert_path_exists bin/"smokeproof-gl"
+    assert_equal (bin/"smokeproof-gl").realpath, (bin/"smokeproof").realpath
+    assert_path_exists man1/"sptool.1"
     # PDFの中身を調べるコマンド（0.2.0から）
-    assert_match "MediaBox", shell_output("#{bin}/bitool inspect check #{test_fixtures("test.pdf")}")
+    assert_match "MediaBox", shell_output("#{bin}/sptool inspect check #{test_fixtures("test.pdf")}")
     # 出力の言語は-Lで選べる（0.2.1から）
-    assert_match "Page boxes", shell_output("#{bin}/bitool inspect check -L en #{test_fixtures("test.pdf")}")
-    assert_match "ページボックス", shell_output("#{bin}/bitool inspect check -L ja #{test_fixtures("test.pdf")}")
-    # bitool全体の出力の言語は，コマンドの前の-Lで選べる（0.2.2から）
-    assert_match "Pages: 1", shell_output("#{bin}/bitool -L en info #{test_fixtures("test.pdf")}")
-    assert_match "ページ数：1", shell_output("#{bin}/bitool -L ja info #{test_fixtures("test.pdf")}")
-    assert_path_exists man1/"bitool-inspect.1"
+    assert_match "Page boxes", shell_output("#{bin}/sptool inspect check -L en #{test_fixtures("test.pdf")}")
+    assert_match "ページボックス", shell_output("#{bin}/sptool inspect check -L ja #{test_fixtures("test.pdf")}")
+    # sptool全体の出力の言語は，コマンドの前の-Lで選べる（0.2.2から）
+    assert_match "Pages: 1", shell_output("#{bin}/sptool -L en info #{test_fixtures("test.pdf")}")
+    assert_match "ページ数：1", shell_output("#{bin}/sptool -L ja info #{test_fixtures("test.pdf")}")
+    assert_path_exists man1/"sptool-inspect.1"
   end
 end

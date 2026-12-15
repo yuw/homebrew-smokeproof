@@ -1,39 +1,39 @@
-# homebrew-bipdf
+# homebrew-smokeproof
 
-Homebrew tap for [BiPDF](https://github.com/yuw/bipdf), a PDF viewer and
+Homebrew tap for [SmokeProof](https://github.com/yuw/smokeproof), a PDF viewer and
 command-line tools forked from MuPDF.
 
 ## Install
 
 ```sh
-brew tap yuw/bipdf
-brew trust yuw/bipdf
-brew install yuw/bipdf/bipdf
+brew tap yuw/smokeproof
+brew trust yuw/smokeproof
+brew install yuw/smokeproof/smokeproof
 ```
 
 ## Update
 
 ```sh
 brew update
-brew upgrade bipdf
+brew upgrade smokeproof
 ```
 
 ## Commands
 
-BiPDF is installed under its own command names, so that it can live next to
+SmokeProof is installed under its own command names, so that it can live next to
 Homebrew's mupdf.
 
 | Command | Description |
 |---|---|
-| `bipdf` | PDF viewer (alias of `bipdf-gl`) |
-| `bipdf-gl` | PDF viewer (MuPDF's `mupdf-gl`) |
-| `bitool` | Command-line tool (MuPDF's `mutool`) |
+| `smokeproof` | PDF viewer (alias of `smokeproof-gl`) |
+| `smokeproof-gl` | PDF viewer (MuPDF's `mupdf-gl`) |
+| `sptool` | Command-line tool (MuPDF's `mutool`) |
 
-The man pages use the same names: `man bipdf`, `man bitool`, `man bitool-draw`.
+The man pages use the same names: `man smokeproof`, `man sptool`, `man sptool-draw`.
 
 The library and headers are not linked into the Homebrew prefix. They are in
-`$(brew --prefix bipdf)/libexec`.
+`$(brew --prefix smokeproof)/libexec`.
 
 ## Details
 
-See the [BiPDF repository](https://github.com/yuw/bipdf).
+See the [SmokeProof repository](https://github.com/yuw/smokeproof).

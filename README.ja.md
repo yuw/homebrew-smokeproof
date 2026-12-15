@@ -1,21 +1,21 @@
-# homebrew-bipdf
+# homebrew-smokeproof
 
-[BiPDF](https://github.com/yuw/bipdf)のHomebrew tapです．
-BiPDFはMuPDFから派生したPDFビューアーとコマンドラインツールです．
+[SmokeProof](https://github.com/yuw/smokeproof)のHomebrew tapです．
+SmokeProofはMuPDFから派生したPDFビューアーとコマンドラインツールです．
 
 ## インストール
 
 ```sh
-brew tap yuw/bipdf
-brew trust yuw/bipdf
-brew install yuw/bipdf/bipdf
+brew tap yuw/smokeproof
+brew trust yuw/smokeproof
+brew install yuw/smokeproof/smokeproof
 ```
 
 ## アップデート
 
 ```sh
 brew update
-brew upgrade bipdf
+brew upgrade smokeproof
 ```
 
 ## コマンド
@@ -24,15 +24,15 @@ Homebrewのmupdfと並べて入れられるよう，MuPDFとは別の名前で�
 
 | コマンド | 説明 |
 |---|---|
-| `bipdf` | PDFビューアー（`bipdf-gl`の別名） |
-| `bipdf-gl` | PDFビューアー（MuPDFの`mupdf-gl`） |
-| `bitool` | コマンドラインツール（MuPDFの`mutool`） |
+| `smokeproof` | PDFビューアー（`smokeproof-gl`の別名） |
+| `smokeproof-gl` | PDFビューアー（MuPDFの`mupdf-gl`） |
+| `sptool` | コマンドラインツール（MuPDFの`mutool`） |
 
-manページも`man bipdf`，`man bitool`，`man bitool-draw`のように同じ名前で引けます．
+manページも`man smokeproof`，`man sptool`，`man sptool-draw`のように同じ名前で引けます．
 
 ライブラリとヘッダーはHomebrewのprefixへリンクしません．
-`$(brew --prefix bipdf)/libexec`にあります．
+`$(brew --prefix smokeproof)/libexec`にあります．
 
 ## 詳細
 
-詳しくは[BiPDFリポジトリ](https://github.com/yuw/bipdf)を参照してください．
+詳しくは[SmokeProofリポジトリ](https://github.com/yuw/smokeproof)を参照してください．
