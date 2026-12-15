@@ -2,8 +2,8 @@ class Bipdf < Formula
   desc "PDF viewer and command-line tools, a fork of MuPDF"
   homepage "https://github.com/yuw/bipdf"
 
-  url "https://github.com/yuw/bipdf/archive/refs/tags/v0.2.1.tar.gz"
-  sha256 "5ae15b5f61459e19be8e8a386898d98af6c109b774b9c260f8ba9c150d1307ef"
+  url "https://github.com/yuw/bipdf/archive/refs/tags/v0.2.2.tar.gz"
+  sha256 "be44dee0ffebec8299b888d42e1fa07940a1244d8e5dab996b76dd2f0237617f"
 
   license "AGPL-3.0-or-later"
 
@@ -135,6 +135,9 @@ class Bipdf < Formula
     # 出力の言語は-Lで選べる（0.2.1から）
     assert_match "Page boxes", shell_output("#{bin}/bitool inspect check -L en #{test_fixtures("test.pdf")}")
     assert_match "ページボックス", shell_output("#{bin}/bitool inspect check -L ja #{test_fixtures("test.pdf")}")
+    # bitool全体の出力の言語は，コマンドの前の-Lで選べる（0.2.2から）
+    assert_match "Pages: 1", shell_output("#{bin}/bitool -L en info #{test_fixtures("test.pdf")}")
+    assert_match "ページ数：1", shell_output("#{bin}/bitool -L ja info #{test_fixtures("test.pdf")}")
     assert_path_exists man1/"bitool-inspect.1"
   end
 end
