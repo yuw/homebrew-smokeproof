@@ -1,7 +1,13 @@
 # homebrew-smokeproof
 
 [SmokeProof](https://github.com/yuw/smokeproof)のHomebrew tapです．
-SmokeProofはMuPDFから派生したPDFビューアーとコマンドラインツールです．
+SmokeProofは，MuPDFから派生したPDFビューアーとコマンドラインツールです．PDFの中身
+（ページボックス，フォント，描画命令，印刷用のチェック）を調べる機能を持ち，表示と出力は
+日本語と英語に対応します．
+
+An English version is in [README.md](README.md).
+
+formulaはmacOSでビルドします．
 
 ## インストール
 
@@ -18,6 +24,21 @@ brew update
 brew upgrade smokeproof
 ```
 
+## BiPDFからの移行
+
+SmokeProofは，バージョン0.2.7まではBiPDFという名前で，このtapも`yuw/bipdf`でした．
+新しい名前へ移るには，先に古いほうを外します．
+
+```sh
+brew uninstall bipdf
+brew untap yuw/bipdf
+brew tap yuw/smokeproof
+brew install yuw/smokeproof/smokeproof
+```
+
+コマンド`bipdf`，`bipdf-gl`，`bitool`は，`smokeproof`，`smokeproof-gl`，`sptool`になりました．
+`BIPDF_`で始まっていた環境変数は，`SMOKEPROOF_`で始まります．
+
 ## コマンド
 
 Homebrewのmupdfと並べて入れられるよう，MuPDFとは別の名前でインストールします．
@@ -28,10 +49,20 @@ Homebrewのmupdfと並べて入れられるよう，MuPDFとは別の名前で�
 | `smokeproof-gl` | PDFビューアー（MuPDFの`mupdf-gl`） |
 | `sptool` | コマンドラインツール（MuPDFの`mutool`） |
 
+```sh
+smokeproof document.pdf                  # ビューアーを開く．F1でキーの一覧
+smokeproof -b all -P document.pdf        # ページボックスを線で表示し，原寸で開く
+sptool inspect check document.pdf        # 印刷用のチェック：ページボックス，フォント，画像，色
+sptool -L en info document.pdf           # 環境にかかわらず英語で出力する
+```
+
+表示と出力は，日本語の環境では日本語，それ以外では英語になります．`-L ja`と`-L en`で選べます．
+
 manページも`man smokeproof`，`man sptool`，`man sptool-draw`のように同じ名前で引けます．
 
 ライブラリとヘッダーはHomebrewのprefixへリンクしません．
-`$(brew --prefix smokeproof)/libexec`にあります．
+`$(brew --prefix smokeproof)/libexec`にあります．READMEと変更点の一覧は
+`$(brew --prefix smokeproof)/share/doc/smokeproof`にあります．
 
 ## 詳細
 
