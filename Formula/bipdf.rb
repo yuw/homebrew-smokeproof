@@ -2,8 +2,8 @@ class Bipdf < Formula
   desc "PDF viewer and command-line tools, a fork of MuPDF"
   homepage "https://github.com/yuw/bipdf"
 
-  url "https://github.com/yuw/bipdf/archive/refs/tags/v0.1.3.tar.gz"
-  sha256 "0fca48fe765fc60b2fbe188bccc48e16be0d6f25dfe4fa45dfb01793933f72ca"
+  url "https://github.com/yuw/bipdf/archive/refs/tags/v0.2.0.tar.gz"
+  sha256 "9ca2b2e5b8034fe88611bc373832677082868298cf8c22956e5d83cfeb8798c1"
 
   license "AGPL-3.0-or-later"
 
@@ -130,5 +130,8 @@ class Bipdf < Formula
     assert_path_exists bin/"bipdf-gl"
     assert_equal (bin/"bipdf-gl").realpath, (bin/"bipdf").realpath
     assert_path_exists man1/"bitool.1"
+    # PDFの中身を調べるコマンド（0.2.0から）
+    assert_match "MediaBox", shell_output("#{bin}/bitool inspect check #{test_fixtures("test.pdf")}")
+    assert_path_exists man1/"bitool-inspect.1"
   end
 end
