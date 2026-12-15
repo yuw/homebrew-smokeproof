@@ -114,7 +114,7 @@ class Smokeproof < Formula
       SmokeProof is installed next to Homebrew's mupdf under its own command names:
         smokeproof-gl  — the viewer (MuPDF's mupdf-gl)
         smokeproof     — the same viewer under a shorter name
-        sptool    — the command-line tool (MuPDF's mutool)
+        sptool         — the command-line tool (MuPDF's mutool)
 
       The library and headers are not linked into #{HOMEBREW_PREFIX}.
       They are in:
