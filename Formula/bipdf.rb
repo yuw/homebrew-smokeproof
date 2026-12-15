@@ -2,8 +2,8 @@ class Bipdf < Formula
   desc "PDF viewer and command-line tools, a fork of MuPDF"
   homepage "https://github.com/yuw/bipdf"
 
-  url "https://github.com/yuw/bipdf/archive/refs/tags/v0.2.6.tar.gz"
-  sha256 "bbf7e473f005eac518e4e7d43f2bcfe41e6f43f32ab7a9d5c7b98f5147356a48"
+  url "https://github.com/yuw/bipdf/archive/refs/tags/v0.2.7.tar.gz"
+  sha256 "cf1503f6732db18cec47e6bdb9a4b174d83465b05c31dd0c25836e2acacd42e0"
 
   license "AGPL-3.0-or-later"
 
