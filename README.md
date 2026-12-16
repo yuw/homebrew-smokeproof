@@ -61,6 +61,22 @@ sptool -L en info document.pdf           # in English, whatever the environment
 What is written is in Japanese in a Japanese environment and in English
 otherwise; `-L ja` and `-L en` choose.
 
+In the viewer:
+
+| Key | What it does |
+|---|---|
+| `F1` | Help: all the keys |
+| `B` | Outline the page boxes, and name them with their sizes in a panel |
+| `D` | Inspection panel: what is drawn at a point, fonts, print checks, the structure |
+| `a`, or a click on an annotation | Panel of annotations |
+| `P` | The page at its actual size, as large as on paper |
+| `Esc` | Back to the window alone: close the panels and the page boxes |
+
+The panels do not cover the page: the window grows to make room for them,
+the page stays as it is, and a panel scrolls where the screen has no room.
+On macOS the search field and the other text fields take Japanese from the
+input method.
+
 The man pages use the same names: `man smokeproof`, `man sptool`, `man sptool-draw`.
 
 The library and headers are not linked into the Homebrew prefix. They are in
