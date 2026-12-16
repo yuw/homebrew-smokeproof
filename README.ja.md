@@ -67,6 +67,7 @@ sptool -L en info document.pdf           # 環境にかかわらず英語で出�
 | `D` | 解析パネル（クリックした位置に描かれているもの，フォント，印刷用のチェック，文書の構造） |
 | `a`，または注釈のクリック | 注釈のパネル |
 | `P` | ページを原寸（紙の上と同じ大きさ）で表示する |
+| `s` | 表示の設定（ダークとライト，書体，文字の大きさ） |
 | `Esc` | ウィンドウだけの状態に戻る（パネルとページボックスの表示を閉じる） |
 
 パネルはページを覆いません．パネルの分だけウィンドウが広がり，ページの表示は変わりません．
@@ -78,6 +79,22 @@ manページも`man smokeproof`，`man sptool`，`man sptool-draw`のように�
 ライブラリとヘッダーはHomebrewのprefixへリンクしません．
 `$(brew --prefix smokeproof)/libexec`にあります．READMEと変更点の一覧は
 `$(brew --prefix smokeproof)/share/doc/smokeproof`にあります．
+
+## オプションとキー操作の詳しい説明がある場所
+
+上の表は抜粋です．すべてのオプションとキー操作は，次の場所で確かめられます．
+
+| 知りたいこと | 見る場所 |
+|---|---|
+| ビューアーのすべてのキー | ビューアーで`F1` |
+| ビューアーのオプション | `smokeproof -h`，または`man smokeproof` |
+| `sptool`のコマンドとそのオプション | 引数なしの`sptool`，引数なしの`sptool` *コマンド*，`man sptool` |
+| キー，マウス，パネル，表示の設定，環境変数の説明 | [SmokeProofのREADME](https://github.com/yuw/smokeproof/blob/master/README.ja.md)の「ビューアー」 |
+| `sptool`の使い方と例 | 同じREADMEの「sptoolの早見」 |
+| 版ごとの変更点 | `CHANGES.SmokeProof`（`$(brew --prefix smokeproof)/share/doc/smokeproof`とリポジトリにある） |
+
+READMEは，英語版と日本語版の両方が`$(brew --prefix smokeproof)/share/doc/smokeproof`にも
+インストールされます．
 
 ## 詳細
 

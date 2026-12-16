@@ -70,6 +70,7 @@ In the viewer:
 | `D` | Inspection panel: what is drawn at a point, fonts, print checks, the structure |
 | `a`, or a click on an annotation | Panel of annotations |
 | `P` | The page at its actual size, as large as on paper |
+| `s` | Settings of the interface: dark or light, the fonts, the size of the text |
 | `Esc` | Back to the window alone: close the panels and the page boxes |
 
 The panels do not cover the page: the window grows to make room for them,
@@ -81,6 +82,22 @@ The man pages use the same names: `man smokeproof`, `man sptool`, `man sptool-dr
 
 The library and headers are not linked into the Homebrew prefix. They are in
 `$(brew --prefix smokeproof)/libexec`. The README and the list of changes are in
+`$(brew --prefix smokeproof)/share/doc/smokeproof`.
+
+## Where the options and the keys are described
+
+The table above is a selection. All of them are in these places:
+
+| What | Where |
+|---|---|
+| All the keys of the viewer | `F1` in the viewer |
+| The options of the viewer | `smokeproof -h`, or `man smokeproof` |
+| The commands of `sptool` and their options | `sptool` without arguments, `sptool` *command* without arguments, `man sptool` |
+| The keys, the mouse, the panels, the settings of the interface and the environment variables, explained | "The viewer" in the [README of SmokeProof](https://github.com/yuw/smokeproof#the-viewer) |
+| `sptool`, with examples | "sptool at a glance" in the [same README](https://github.com/yuw/smokeproof#sptool-at-a-glance) |
+| What changed in each version | `CHANGES.SmokeProof`, in `$(brew --prefix smokeproof)/share/doc/smokeproof` and in the repository |
+
+The README is installed too, in English and in Japanese, in
 `$(brew --prefix smokeproof)/share/doc/smokeproof`.
 
 ## Details
