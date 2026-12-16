@@ -2,8 +2,8 @@ class Smokeproof < Formula
   desc "PDF viewer and command-line tools, a fork of MuPDF"
   homepage "https://github.com/yuw/smokeproof"
 
-  url "https://github.com/yuw/smokeproof/archive/refs/tags/v0.3.8.tar.gz"
-  sha256 "278869f0b7e8a6a36fa6d25b9917747f942cdf09959c2c97b16082ff1e6aaa1b"
+  url "https://github.com/yuw/smokeproof/archive/refs/tags/v0.3.9.tar.gz"
+  sha256 "77ced9f7ec35094a959e43e10a119fbd1562dc8a138b5f9a02904adbf6dddfe8"
 
   license "AGPL-3.0-or-later"
 
@@ -51,14 +51,15 @@ class Smokeproof < Formula
       (buildpath/"thirdparty"/name).install resource(name)
     end
 
-    # SmokeProofはいまのところMuPDFと同じ名前のファイル（mutool，mupdf-gl，libmupdf，
-    # ヘッダー）をインストールする．Homebrewのmupdfと並べて入れられるよう，
-    # 一式をlibexecに置き，コマンドだけを別名でbinに出す
+    # コマンドはSmokeProofの名前（sptool，smokeproof-gl，smokeproof）でできる（0.3.9から）．
+    # ライブラリとヘッダーはMuPDFと同じ名前（libmupdf，include/mupdf）なので，
+    # Homebrewのmupdfと並べて入れられるよう，libexecに置く
     args = %W[
       build=release
       tesseract=yes
       verbose=yes
       prefix=#{libexec}
+      bindir=#{bin}
       CC=#{ENV.cc}
       USE_SYSTEM_LIBS=yes
       USE_SYSTEM_MUJS=no
@@ -85,28 +86,11 @@ class Smokeproof < Formula
     # ライブラリとコマンドとmanページだけを入れる
     system "make", "install-libs", "install-apps", *args
     system "make", "man", *args
-    (libexec/"share/man/man1").install Dir["build/man/*.1"]
+    # manページもコマンドと同じ名前でできる（sptool.1，sptool-draw.1，smokeproof-gl.1，smokeproof.1）
+    man1.install Dir["build/man/*.1"]
     # README.mdとREADME.ja.mdがSmokeProofのREADME，README.MuPDFはMuPDFの元のREADME
     # CHANGES.SmokeProofはMuPDFからの改変点と日付の一覧（AGPL第5条a）
     doc.install "README.md", "README.ja.md", "README.MuPDF", "CHANGES", "CHANGES.SmokeProof", "COPYING"
-
-    # smokeproofはsmokeproof-glの別名
-    bin.install_symlink libexec/"bin/mutool" => "sptool"
-    bin.install_symlink libexec/"bin/mupdf-gl" => "smokeproof-gl"
-    bin.install_symlink libexec/"bin/mupdf-gl" => "smokeproof"
-
-    # manページもコマンドの別名に合わせた名前で出す
-    # （mutool-draw.1はsptool-draw.1，mupdf-gl.1はsmokeproof-gl.1とsmokeproof.1）
-    (libexec/"share/man/man1").glob("*.1").each do |page|
-      name = page.basename.to_s
-      case name
-      when /\Amutool/
-        man1.install_symlink page => name.sub(/\Amutool/, "sptool")
-      when "mupdf-gl.1"
-        man1.install_symlink page => "smokeproof-gl.1"
-        man1.install_symlink page => "smokeproof.1"
-      end
-    end
   end
 
   def caveats
