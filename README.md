@@ -76,7 +76,10 @@ In the viewer:
 The panels do not cover the page: the window grows to make room for them,
 the page stays as it is, and a panel scrolls where the screen has no room.
 On macOS the search field and the other text fields take Japanese from the
-input method.
+input method, and a trackpad scrolls as the wheel of a mouse does.
+
+The interface is dark, with light text. `s` changes that, and the fonts and
+the size of the text; what is chosen is kept in `~/.smokeproof.settings`.
 
 The man pages use the same names: `man smokeproof`, `man sptool`, `man sptool-draw`.
 
