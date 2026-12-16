@@ -2,8 +2,8 @@ class Smokeproof < Formula
   desc "PDF viewer and command-line tools, a fork of MuPDF"
   homepage "https://github.com/yuw/smokeproof"
 
-  url "https://github.com/yuw/smokeproof/archive/refs/tags/v0.3.3.tar.gz"
-  sha256 "db321dc23cbac97a7bdda38cfa0cbe74b60991e1d15aa2ff165096e64b61d4f5"
+  url "https://github.com/yuw/smokeproof/archive/refs/tags/v0.3.4.tar.gz"
+  sha256 "be9ca0341d9b95d8c69e931e417eda33eb37b2c85a5e4899a9cab1deffc5fdb1"
 
   license "AGPL-3.0-or-later"
 
