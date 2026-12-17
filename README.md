@@ -54,6 +54,7 @@ Homebrew's mupdf.
 ```sh
 smokeproof document.pdf                  # open the viewer; F1 shows the keys
 smokeproof -b all -P document.pdf        # with the page boxes outlined, at actual size
+smokeproof -O document.pdf               # keep this version: after r, Tab compares it with the new one
 sptool inspect check document.pdf        # print checks: page boxes, fonts, images, colors
 sptool -L en info document.pdf           # in English, whatever the environment
 ```
@@ -71,6 +72,8 @@ In the viewer:
 | `a`, or a click on an annotation | Panel of annotations |
 | `P` | The page at its actual size, as large as on paper |
 | `s` | Settings of the interface: dark or light, the fonts, the size of the text |
+| `r` | Reload the document, after the file has changed; the page shown stays |
+| `Tab` | With the option `-O`: the version opened first and the present one in turn, to see what has changed |
 | `Esc` | Back to the window alone: close the panels and the page boxes |
 
 The panels do not cover the page: the window grows to make room for them,
@@ -80,6 +83,17 @@ input method, and a trackpad scrolls as the wheel of a mouse does.
 
 The interface is dark, with light text. `s` changes that, and the fonts and
 the size of the text; what is chosen is kept in `~/.smokeproof.settings`.
+
+To see what a new version of a document has changed, start the viewer with
+`-O`. The version that is opened is kept; after the file has been written again
+and reloaded with `r`, `Tab` shows the old version and the new one in turn at
+the same place, so that what has changed is seen to move. A panel on the right
+says which of the two is shown. The old version stays the one the viewer was
+started with. `SMOKEPROOF_COMPARE=1` in the environment does the same as `-O`.
+
+The page last shown of every document is kept in `~/.smokeproof.history`
+(up to 0.3.10 in `~/.mupdf.history`, the file of MuPDF's viewer, which is read
+as long as the new file is not there, and not written to).
 
 The man pages use the same names: `man smokeproof`, `man sptool`, `man sptool-draw`.
 
