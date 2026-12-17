@@ -50,11 +50,12 @@ Homebrew's mupdf.
 | `smokeproof` | PDF viewer (alias of `smokeproof-gl`) |
 | `smokeproof-gl` | PDF viewer (MuPDF's `mupdf-gl`) |
 | `sptool` | Command-line tool (MuPDF's `mutool`) |
+| `SmokeProof.app` | The viewer as an application of macOS (see below) |
 
 ```sh
 smokeproof document.pdf                  # open the viewer; F1 shows the keys
 smokeproof -b all -P document.pdf        # with the page boxes outlined, at actual size
-smokeproof -O document.pdf               # keep this version: after r, Tab compares it with the new one
+smokeproof -O document.pdf               # with the panel of the two versions: after r, Tab compares old and new
 sptool inspect check document.pdf        # print checks: page boxes, fonts, images, colors
 sptool -L en info document.pdf           # in English, whatever the environment
 ```
@@ -73,7 +74,8 @@ In the viewer:
 | `P` | The page at its actual size, as large as on paper |
 | `s` | Settings of the interface: dark or light, the fonts, the size of the text |
 | `r` | Reload the document, after the file has changed; the page shown stays |
-| `Tab` | With the option `-O`: the version opened first and the present one in turn, to see what has changed |
+| `Tab` | After `r` on a file that has changed: the version opened first and the present one in turn, to see what has changed |
+| `O` | Show or hide the panel of the two versions |
 | `Esc` | Back to the window alone: close the panels and the page boxes |
 
 The panels do not cover the page: the window grows to make room for them,
@@ -84,12 +86,33 @@ input method, and a trackpad scrolls as the wheel of a mouse does.
 The interface is dark, with light text. `s` changes that, and the fonts and
 the size of the text; what is chosen is kept in `~/.smokeproof.settings`.
 
-To see what a new version of a document has changed, start the viewer with
-`-O`. The version that is opened is kept; after the file has been written again
-and reloaded with `r`, `Tab` shows the old version and the new one in turn at
-the same place, so that what has changed is seen to move. A panel on the right
-says which of the two is shown. The old version stays the one the viewer was
-started with. `SMOKEPROOF_COMPARE=1` in the environment does the same as `-O`.
+To see what a new version of a document has changed, no option is needed
+(up to 0.3.15 it was `-O`). After the file has been written again and reloaded
+with `r`, `Tab` shows the version that was opened first and the new one in
+turn at the same place, so that what has changed is seen to move. A panel on
+the right, which comes with the first `Tab`, says which of the two is shown;
+`O` shows and hides it, and `-O` shows it from the start. The old version
+stays the one the viewer was started with. For it the viewer keeps a copy of
+the file as it is opened, in `~/.cache/smokeproof`, until it quits: on APFS a
+clone, which takes no room on the disk until the file is written again.
+
+### The application
+
+The viewer is also installed as an application of macOS, with an icon and a
+menu bar, in `$(brew --prefix smokeproof)/SmokeProof.app`. To have it among
+the applications:
+
+```sh
+ln -sfn "$(brew --prefix smokeproof)/SmokeProof.app" /Applications/SmokeProof.app
+```
+
+A document is then opened with it from the Finder ("Open With"), by a drop on
+its icon, or with `open -a SmokeProof document.pdf`; File > Open Recent lists
+the documents opened lately. It is one application for looking at a document
+and for comparing versions. Each document is shown by a viewer of its own, so
+a second document starts another process, and the Dock shows an icon for
+each. The application does not make itself the default for PDF. It is built
+on the machine, so it is not signed and does not need to be.
 
 The page last shown of every document is kept in `~/.smokeproof.history`
 (up to 0.3.10 in `~/.mupdf.history`, the file of MuPDF's viewer, which is read

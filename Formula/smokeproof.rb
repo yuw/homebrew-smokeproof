@@ -2,8 +2,8 @@ class Smokeproof < Formula
   desc "PDF viewer and command-line tools, a fork of MuPDF"
   homepage "https://github.com/yuw/smokeproof"
 
-  url "https://github.com/yuw/smokeproof/archive/refs/tags/v0.3.15.tar.gz"
-  sha256 "59cf54b346954e33f78a4d1a0f4c87109950aa96e537a4d3672ecbb4c223adb2"
+  url "https://github.com/yuw/smokeproof/archive/refs/tags/v0.4.0.tar.gz"
+  sha256 "18ea58c35aff4775a250e5fb0951cdf9a16c391b6232b112d66571e88562fc41"
 
   license "AGPL-3.0-or-later"
 
@@ -85,6 +85,12 @@ class Smokeproof < Formula
     # make installはHTMLの説明書も作ろうとし，それにはuniversal-ctagsなどが要る．
     # ライブラリとコマンドとmanページだけを入れる
     system "make", "install-libs", "install-apps", *args
+    # macOSのアプリケーション（SmokeProof.app．0.4.0から）．ビューアーの実行ファイルは
+    # アプリの中のものをひとつだけ置き，コマンドのsmokeproof-glはそれへのリンクにする
+    system "make", "app", *args
+    prefix.install "build/release/SmokeProof.app"
+    rm bin/"smokeproof-gl"
+    bin.install_symlink prefix/"SmokeProof.app/Contents/MacOS/SmokeProof" => "smokeproof-gl"
     system "make", "man", *args
     # manページもコマンドと同じ名前でできる（sptool.1，sptool-draw.1，smokeproof-gl.1，smokeproof.1）
     man1.install Dir["build/man/*.1"]
@@ -100,6 +106,11 @@ class Smokeproof < Formula
         smokeproof     — the same viewer under a shorter name
         sptool         — the command-line tool (MuPDF's mutool)
 
+      The viewer is also an application, SmokeProof.app, in:
+        #{opt_prefix}/SmokeProof.app
+      To have it among the applications (Finder, "Open With", the Dock):
+        ln -sfn #{opt_prefix}/SmokeProof.app /Applications/SmokeProof.app
+
       The library and headers are not linked into #{HOMEBREW_PREFIX}.
       They are in:
         #{opt_libexec}
@@ -114,6 +125,10 @@ class Smokeproof < Formula
     assert_path_exists bin/"smokeproof-gl"
     assert_equal (bin/"smokeproof-gl").realpath, (bin/"smokeproof").realpath
     assert_path_exists man1/"sptool.1"
+    # アプリケーション（0.4.0から）．コマンドはアプリの中の実行ファイルへのリンク
+    assert_path_exists prefix/"SmokeProof.app/Contents/Info.plist"
+    assert_path_exists prefix/"SmokeProof.app/Contents/Resources/SmokeProof.icns"
+    assert_equal (prefix/"SmokeProof.app/Contents/MacOS/SmokeProof").realpath, (bin/"smokeproof-gl").realpath
     # PDFの中身を調べるコマンド（0.2.0から）
     assert_match "MediaBox", shell_output("#{bin}/sptool inspect check #{test_fixtures("test.pdf")}")
     # 出力の言語は-Lで選べる（0.2.1から）
