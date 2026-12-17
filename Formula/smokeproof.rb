@@ -87,8 +87,9 @@ class Smokeproof < Formula
     system "make", "install-libs", "install-apps", *args
     # macOSのアプリケーション（SmokeProof.app．0.4.0から）．ビューアーの実行ファイルは
     # アプリの中のものをひとつだけ置き，コマンドのsmokeproof-glはそれへのリンクにする
-    system "make", "app", *args
-    prefix.install "build/release/SmokeProof.app"
+    # ビルドの出力先はオプションで名前が変わる（build/release-tesseractなど）ので，
+    # 場所を決め打ちせず，Makefileのinstall-appに置かせる
+    system "make", "install-app", "appdir=#{prefix}", *args
     rm bin/"smokeproof-gl"
     bin.install_symlink prefix/"SmokeProof.app/Contents/MacOS/SmokeProof" => "smokeproof-gl"
     system "make", "man", *args
