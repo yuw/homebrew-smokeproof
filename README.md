@@ -91,7 +91,7 @@ To see what a new version of a document has changed, no option is needed
 with `r`, `Tab` shows the version that was opened first and the new one in
 turn at the same place, so that what has changed is seen to move. A panel on
 the right, which comes with the first `Tab`, says which of the two is shown;
-`O` shows and hides it, and `-O` shows it from the start. The old version
+`O` shows and hides it, and `-O` shows it from the start. The original version
 stays the one the viewer was started with. For it the viewer keeps a copy of
 the file as it is opened, in `~/.cache/smokeproof`, until it quits: on APFS a
 clone, which takes no room on the disk until the file is written again.
