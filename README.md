@@ -97,6 +97,15 @@ stays the one the viewer was started with. For it the viewer keeps a copy of
 the file as it is opened, in `~/.cache/smokeproof`, until it quits: on APFS a
 clone, which takes no room on the disk until the file is written again.
 
+To see how the characters are set, `X` draws the box of every character, and
+those of the figures, over the page; once more, and the boxes alone are left.
+`K` makes the boxes of the characters their bodies (at first), their ink
+bounds, or both. The width and the place of a body are the widths and advances
+of the file itself, and its height is one em, the size of the type. Bodies
+that touch share a line; where there is space between characters, there are
+two lines. `V` shows the boxes of the paths too. A panel on the right says
+what the colors are and how many boxes there are.
+
 ### The application
 
 The viewer is also installed as an application of macOS, with an icon and a
