@@ -69,6 +69,7 @@ In the viewer:
 |---|---|
 | `F1` | Help: all the keys |
 | `B` | Outline the page boxes, and name them with their sizes in a panel |
+| `X` | Show the boxes of the characters and figures: the page and the boxes, the boxes only, none (`K`: body, ink bounds, both; `V`: the paths too) |
 | `D` | Inspection panel: what is drawn at a point, fonts, print checks, the structure |
 | `a`, or a click on an annotation | Panel of annotations |
 | `P` | The page at its actual size, as large as on paper |
