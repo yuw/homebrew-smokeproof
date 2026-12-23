@@ -1,8 +1,10 @@
 # homebrew-smokeproof
 
 Homebrew tap for [SmokeProof](https://github.com/yuw/smokeproof), a PDF viewer
-and a command-line tool forked from MuPDF, for looking inside a PDF: page
-boxes, fonts, drawing commands, print checks. It speaks English and Japanese.
+(also an application of macOS) and a command-line tool forked from MuPDF, for
+proofing typeset PDFs: page boxes, the boxes of every character, the old and
+the new version in turn, fonts, drawing commands, print checks. It speaks
+English and Japanese.
 
 [SmokeProof](https://github.com/yuw/smokeproof)のHomebrew tapです．日本語の説明は
 [README.ja.md](README.ja.md)にあります．

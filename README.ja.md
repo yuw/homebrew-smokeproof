@@ -1,8 +1,9 @@
 # homebrew-smokeproof
 
 [SmokeProof](https://github.com/yuw/smokeproof)のHomebrew tapです．
-SmokeProofは，MuPDFから派生したPDFビューアーとコマンドラインツールです．PDFの中身
-（ページボックス，フォント，描画命令，印刷用のチェック）を調べる機能を持ち，表示と出力は
+SmokeProofは，MuPDFから派生したPDFビューアー（macOSのアプリケーションでもあります）と
+コマンドラインツールです．組版したPDFの校正のためのもので，ページボックス，文字1つずつの枠，
+新旧の版の切り替え，フォント，描画命令，印刷用のチェックを調べる機能を持ちます．表示と出力は
 日本語と英語に対応します．
 
 An English version is in [README.md](README.md).
