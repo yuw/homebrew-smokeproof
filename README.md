@@ -72,6 +72,7 @@ In the viewer:
 | `F1` | Help: all the keys |
 | `B` | Outline the page boxes, and name them with their sizes in a panel |
 | `X` | Show the boxes of the characters and figures: the page and the boxes, the boxes only, none (`K`: body, ink bounds, both; `V`: the paths too) |
+| `d` | Two pages side by side, as in the open book (`M`: the odd pages on the right, or on the left) |
 | `D` | Inspection panel: what is drawn at a point, fonts, print checks, the structure |
 | `a`, or a click on an annotation | Panel of annotations |
 | `P` | The page at its actual size, as large as on paper |
@@ -98,6 +99,12 @@ the right, which comes with the first `Tab`, says which of the two is shown;
 stays the one the viewer was started with. For it the viewer keeps a copy of
 the file as it is opened, in `~/.cache/smokeproof`, until it quits: on APFS a
 clone, which takes no room on the disk until the file is written again.
+
+`d` shows two pages side by side, as the open book has them: an even page and
+the odd page after it, and the first page alone on its side. The odd pages are
+on the right, as in a book bound on the left; `M` puts them on the left, as in
+a book bound on the right, and the viewer remembers which. A click on the
+other page makes it the one that the panels and the selection work on.
 
 To see how the characters are set, `X` draws the box of every character, and
 those of the figures, over the page; once more, and the boxes alone are left.
