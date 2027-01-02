@@ -77,7 +77,8 @@ In the viewer:
 | `a`, or a click on an annotation | Panel of annotations |
 | `P` | The page at its actual size, as large as on paper |
 | `s` | Settings of the interface: dark or light, the fonts, the size of the text |
-| `r` | Reload the document, after the file has changed; the page shown stays |
+| `r` | Reload the document, after the file has changed; the page shown stays. Until then a PDF file that is written again stays readable as it was, and the title of the window says that it has been written again, its bar blue |
+| `/`, `n`, `N` | Search, next and previous match; the search goes round from the last page to the first |
 | `Tab` | After `r` on a file that has changed: the version opened first and the present one in turn, to see what has changed |
 | `O` | Show or hide the panel of the two versions |
 | `Esc` | Back to the window alone: close the panels and the page boxes |
